@@ -38,7 +38,7 @@ Accept the Minecraft EULA in `run/eula.txt` before running the dedicated server.
 
 ## Phase 0 automated validation
 
-CI runs `./gradlew build` and `./gradlew runGameTestServer`. The GameTest verifies that the test item is registered, without requiring a graphical client or GPU. Its empty template is supplied as SNBT at `data/medievalcombat/structures/gameteststructures/empty.snbt`; the structure payload uses the 1.20.1 StructureTemplate fields (`size` as an int array, plus `palette`, `blocks`, and `entities`). The development client remains a manual local check (`./gradlew runClient`); it is intentionally not part of CI.
+CI runs `./gradlew build` and `./gradlew runGameTestServer`. The GameTest verifies that the test item is registered, without requiring a graphical client or GPU. Its empty template is supplied as SNBT at `data/medievalcombat/gameteststructures/empty.snbt`; the structure payload uses the 1.20.1 StructureTemplate fields (`size` as an int array, plus `palette`, `blocks`, and `entities`). The development client remains a manual local check (`./gradlew runClient`); it is intentionally not part of CI.
 
 ## Open risks
 
