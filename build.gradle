@@ -54,7 +54,7 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     // Forge 1.20-1.20.1 build of PlayerAnimator; mandatory at runtime.
-    implementation "maven.modrinth:gedNE4y2:xe2EVE6q"
+    implementation fg.deobf("maven.modrinth:gedNE4y2:xe2EVE6q")
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -106,4 +106,19 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+
+// PlayerAnimator's current 1.20 Forge Mixin targets an SRG method name that
+// fails in ForgeGradle's official-mappings runClient environment. Keep the
+// library resolved/deobfuscated for compilation and server-side testing, but
+// omit it from the default development client until a compatible build is
+// verified. Pass -PwithPlayerAnimatorClient=true to include it deliberately.
+tasks.named('runClient').configure {
+    if (!project.hasProperty('withPlayerAnimatorClient')) {
+        classpath = classpath.filter {
+            !it.name.toLowerCase().contains('gedne4y2') &&
+            !it.name.toLowerCase().contains('player-animation-lib')
+        }
+    }
 }

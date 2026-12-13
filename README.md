@@ -12,7 +12,7 @@ Forge mod for Minecraft Java Edition 1.20.1.
 - Mappings: Mojang official 1.20.1
 - PlayerAnimator: 1.0.2-rc1+1.20-forge
 
-PlayerAnimator is resolved automatically by Gradle for development and included on the development runtime classpath. Do not copy its JAR manually into the development run directory. The published mod does not bundle PlayerAnimator; modpack users must install its Forge 1.20-1.20.1 version separately because it is declared as a mandatory mod dependency.
+PlayerAnimator is resolved automatically by Gradle and deobfuscated for compilation and server-side testing; do not copy its JAR manually into the development workspace. Its dependency is optional in `mods.toml`. The current 1.20 Forge build has a Mixin target mismatch in ForgeGradle official-mappings `runClient`, so the default development client excludes that library while retaining the dependency for compilation. To deliberately include it in `runClient` and reproduce the compatibility issue, pass `-PwithPlayerAnimatorClient=true`. The mod currently has its own animation fallback and does not require PlayerAnimator to launch.
 
 ## Build
 
