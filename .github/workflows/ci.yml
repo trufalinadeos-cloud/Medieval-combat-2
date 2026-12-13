@@ -32,25 +32,8 @@ jobs:
       - name: Build mod
         run: ./gradlew --no-daemon build
 
-      - name: Start dedicated server without graphics
-        shell: bash
-        run: |
-          mkdir -p run
-          printf "eula=true\\n" > run/eula.txt
-          set +e
-          timeout 180s bash -c 'printf "stop\\n" | ./gradlew --no-daemon runServer'
-          status=$?
-          set -e
-          if [ "$status" -ne 0 ]; then
-            echo "runServer did not shut down cleanly after the startup smoke test (status: $status)"
-            cat run/logs/latest.log || true
-            exit "$status"
-          fi
-          if ! grep -Fq "Medieval Combat Overhaul initialized" run/logs/latest.log; then
-            echo "The dedicated server did not load Medieval Combat Overhaul."
-            cat run/logs/latest.log || true
-            exit 1
-          fi
+      - name: Run dedicated-server GameTests (no graphics)
+        run: ./gradlew --no-daemon runGameTestServer
 
       - name: Install headless display
         run: |
