@@ -54,7 +54,7 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     // Forge 1.20-1.20.1 build of PlayerAnimator; mandatory at runtime.
-    implementation fg.deobf("maven.modrinth:gedNE4y2:xe2EVE6q")
+    implementation "maven.modrinth:gedNE4y2:xe2EVE6q"
 }
 
 tasks.named('processResources', ProcessResources).configure {

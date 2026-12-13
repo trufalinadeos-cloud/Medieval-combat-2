@@ -8,15 +8,15 @@ Forge mod for Minecraft Java Edition 1.20.1.
 - Forge: 47.4.29
 - Java: 17
 - ForgeGradle: 6.0.47
-- Gradle: 8.1.1
+- Gradle Wrapper: 8.1.1 (official wrapper JAR and scripts)
 - Mappings: Mojang official 1.20.1
 - PlayerAnimator: 1.0.2-rc1+1.20-forge
 
-PlayerAnimator is a mandatory dependency (mod id: `playeranimator`) and is not bundled with Jar-in-Jar. Install its Forge 1.20.1 jar on both client and server.
+PlayerAnimator is resolved automatically by Gradle for development and included on the development runtime classpath. Do not copy its JAR manually into the development run directory. The published mod does not bundle PlayerAnimator; modpack users must install its Forge 1.20-1.20.1 version separately because it is declared as a mandatory mod dependency.
 
 ## Build
 
-Install a 64-bit JDK 17 and ensure `curl` (or `wget`) and `unzip` are available. The `gradlew` bootstrap script downloads the pinned Gradle 8.1.1 distribution on first use.
+Install a 64-bit JDK 17. The official Gradle Wrapper downloads and verifies Gradle 8.1.1 on first use.
 
 ```sh
 ./gradlew build
@@ -28,16 +28,24 @@ Install a 64-bit JDK 17 and ensure `curl` (or `wget`) and `unzip` are available.
 ./gradlew runClient
 ```
 
-The first launch downloads Minecraft, Forge, mappings and dependencies and may take several minutes.
+## Run the dedicated development server
+
+```sh
+./gradlew runServer
+```
+
+Accept the Minecraft EULA in `run/eula.txt` before running the dedicated server.
 
 ## Phase 0 smoke test
 
-1. Launch with `./gradlew runClient`.
-2. Open the Mods screen and verify **Medieval Combat Overhaul** appears.
-3. Create or enter a world in Creative mode.
-4. Open the Ingredients creative tab and find **Medieval Combat Test Item**.
-5. Alternatively, run `/give @s medievalcombat:test_item`.
-6. Confirm the item uses the iron-ingot icon and appears without registry or missing-model errors.
+1. Run `./gradlew build`.
+2. Run `./gradlew runClient`.
+3. Open the Mods screen and verify **Medieval Combat Overhaul** appears.
+4. Create or enter a world in Creative mode.
+5. Open the Ingredients creative tab and find **Medieval Combat Test Item**.
+6. Alternatively, run `/give @s medievalcombat:test_item`.
+7. Confirm the item uses the iron-ingot icon and appears without registry or missing-model errors.
+8. Run `./gradlew runServer` and verify the mod initialization message appears in the server log.
 
 ## Architecture notes
 
