@@ -7,13 +7,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder(value = MedievalCombat.MOD_ID, namespace = MedievalCombat.MOD_ID)
+@GameTestHolder(MedievalCombat.MOD_ID)
 public final class ModRegistryGameTests {
     private ModRegistryGameTests() {
     }
 
     @PrefixGameTestTemplate(false)
-    @GameTest(template = "empty", templateNamespace = "minecraft")
+    @GameTest(template = "empty")
     public static void testTestItemRegistered(GameTestHelper helper) {
         if (ModItems.TEST_ITEM.isPresent()) {
             helper.succeed();

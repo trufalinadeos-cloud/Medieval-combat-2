@@ -32,7 +32,7 @@ minecraft {
             args '--nogui'
         }
         gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', 'medievalcombat'
         }
         data {
             workingDirectory project.file('run-data')
