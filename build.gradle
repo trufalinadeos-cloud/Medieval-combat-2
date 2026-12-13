@@ -108,3 +108,13 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+
+// GameTestServer reads fallback SNBT templates from its working directory.
+tasks.register('prepareGameTestStructures', Copy) {
+    from('src/main/resources/gameteststructures')
+    into(layout.projectDirectory.dir('run/gameteststructures'))
+}
+
+tasks.named('runGameTestServer').configure {
+    dependsOn tasks.named('prepareGameTestStructures')
+}
