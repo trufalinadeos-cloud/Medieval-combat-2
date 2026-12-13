@@ -7,7 +7,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder(MedievalCombat.MOD_ID)
+@GameTestHolder(value = MedievalCombat.MOD_ID, namespace = MedievalCombat.MOD_ID)
 public final class ModRegistryGameTests {
     private ModRegistryGameTests() {
     }
