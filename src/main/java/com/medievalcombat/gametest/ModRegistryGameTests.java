@@ -5,13 +5,15 @@ import com.medievalcombat.registry.ModItems;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder(MedievalCombat.MOD_ID)
 public final class ModRegistryGameTests {
     private ModRegistryGameTests() {
     }
 
-    @GameTest(template = "empty")
+    @PrefixGameTestTemplate(false)
+    @GameTest(template = "empty", templateNamespace = "minecraft")
     public static void testTestItemRegistered(GameTestHelper helper) {
         if (ModItems.TEST_ITEM.isPresent()) {
             helper.succeed();
