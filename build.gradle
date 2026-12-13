@@ -114,8 +114,8 @@ tasks.withType(JavaCompile).configureEach {
 // library resolved/deobfuscated for compilation and server-side testing, but
 // omit it from the default development client until a compatible build is
 // verified. Pass -PwithPlayerAnimatorClient=true to include it deliberately.
-tasks.named('runClient').configure {
-    if (!project.hasProperty('withPlayerAnimatorClient')) {
+tasks.configureEach {
+    if (name == 'runClient' && !project.hasProperty('withPlayerAnimatorClient')) {
         classpath = classpath.filter {
             !it.name.toLowerCase().contains('gedne4y2') &&
             !it.name.toLowerCase().contains('player-animation-lib')
