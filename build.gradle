@@ -115,6 +115,6 @@ tasks.register('prepareGameTestStructures', Copy) {
     into(layout.projectDirectory.dir('run/gameteststructures'))
 }
 
-tasks.named('runGameTestServer').configure {
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     dependsOn tasks.named('prepareGameTestStructures')
 }
