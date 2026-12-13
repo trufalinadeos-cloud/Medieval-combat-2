@@ -13,7 +13,7 @@ public final class ModRegistryGameTests {
     }
 
     @PrefixGameTestTemplate(false)
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", templateNamespace = MedievalCombat.MOD_ID)
     public static void testTestItemRegistered(GameTestHelper helper) {
         if (ModItems.TEST_ITEM.isPresent()) {
             helper.succeed();
