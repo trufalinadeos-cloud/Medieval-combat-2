@@ -38,11 +38,11 @@ jobs:
           mkdir -p run
           printf "eula=true\\n" > run/eula.txt
           set +e
-          timeout 120s ./gradlew --no-daemon runServer
+          timeout 180s bash -c 'printf "stop\\n" | ./gradlew --no-daemon runServer'
           status=$?
           set -e
-          if [ "$status" -ne 124 ]; then
-            echo "runServer exited before the startup smoke-test timeout (status: $status)"
+          if [ "$status" -ne 0 ]; then
+            echo "runServer did not shut down cleanly after the startup smoke test (status: $status)"
             cat run/logs/latest.log || true
             exit "$status"
           fi
