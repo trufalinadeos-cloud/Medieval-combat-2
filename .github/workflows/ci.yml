@@ -34,26 +34,3 @@ jobs:
 
       - name: Run dedicated-server GameTests (no graphics)
         run: ./gradlew --no-daemon runGameTestServer
-
-      - name: Install headless display
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri
-
-      - name: Launch development client
-        shell: bash
-        run: |
-          set +e
-          timeout 120s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ./gradlew --no-daemon runClient
-          status=$?
-          set -e
-          if [ "$status" -ne 124 ]; then
-            echo "runClient exited before the smoke-test timeout (status: $status)"
-            cat run/logs/latest.log || true
-            exit "$status"
-          fi
-          if ! grep -Fq "Medieval Combat Overhaul initialized" run/logs/latest.log; then
-            echo "The development client did not load Medieval Combat Overhaul."
-            cat run/logs/latest.log || true
-            exit 1
-          fi

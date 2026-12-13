@@ -12,7 +12,7 @@ Forge mod for Minecraft Java Edition 1.20.1.
 - Mappings: Mojang official 1.20.1
 - PlayerAnimator: 1.0.2-rc1+1.20-forge
 
-PlayerAnimator is resolved and deobfuscated automatically by Gradle as a `compileOnly` dependency; no manual JAR installation is needed for the Phase 0 development build. It remains optional in `mods.toml` and is not loaded by the default development client. The Forge 1.20.1 artifact currently fails during `runClient` with a Mixin target mismatch against official mappings (`Player.tick` / `m_8119_()V`). It will remain a compile-time API dependency only until a compatible runtime build is verified. The mod can launch and be tested without PlayerAnimator.
+PlayerAnimator is resolved and deobfuscated automatically by Gradle as a `compileOnly` dependency; no manual JAR installation is needed for the Phase 0 development build. It remains optional in `mods.toml` and is not loaded by the default development client. The Forge 1.20.1 artifact currently fails during `runClient` with a Mixin target mismatch against official mappings (`Player.tick` / `m_8119_()V`). This is an open compatibility risk for the animation phase, not a resolved issue. A compatible runtime build must be identified and tested before enabling the integration. The mod's core functionality must not depend on PlayerAnimator.
 
 ## Build
 
@@ -36,16 +36,13 @@ Install a 64-bit JDK 17. The official Gradle Wrapper downloads and verifies Grad
 
 Accept the Minecraft EULA in `run/eula.txt` before running the dedicated server.
 
-## Phase 0 smoke test
+## Phase 0 automated validation
 
-1. Run `./gradlew build`.
-2. Run `./gradlew runClient`.
-3. Open the Mods screen and verify **Medieval Combat Overhaul** appears.
-4. Create or enter a world in Creative mode.
-5. Open the Ingredients creative tab and find **Medieval Combat Test Item**.
-6. Alternatively, run `/give @s medievalcombat:test_item`.
-7. Confirm the item uses the iron-ingot icon and appears without registry or missing-model errors.
-8. Run `./gradlew runServer` and verify the mod initialization message appears in the server log.
+CI runs `./gradlew build` and `./gradlew runGameTestServer`. The GameTest verifies that the test item is registered, without requiring a graphical client or GPU. The development client remains a manual local check (`./gradlew runClient`); it is intentionally not part of CI.
+
+## Open risks
+
+- **PlayerAnimator runtime compatibility (animation phase):** the currently selected Forge 1.20.1 artifact triggers a Mixin target mismatch against `Player.tick` (`m_8119_()V`) when loaded at runtime. This remains unresolved. Keep PlayerAnimator optional/compile-only until a compatible artifact is verified; do not treat the Phase 0 build passing as proof of runtime compatibility.
 
 ## Architecture notes
 
