@@ -12,7 +12,7 @@ Forge mod for Minecraft Java Edition 1.20.1.
 - Mappings: Mojang official 1.20.1
 - PlayerAnimator: 1.0.2-rc1+1.20-forge
 
-PlayerAnimator is resolved automatically by Gradle and deobfuscated for compilation and server-side testing; do not copy its JAR manually into the development workspace. Its dependency is optional in `mods.toml`. The current 1.20 Forge build has a Mixin target mismatch in ForgeGradle official-mappings `runClient`, so the default development client excludes that library while retaining the dependency for compilation. To deliberately include it in `runClient` and reproduce the compatibility issue, pass `-PwithPlayerAnimatorClient=true`. The mod currently has its own animation fallback and does not require PlayerAnimator to launch.
+PlayerAnimator is resolved and deobfuscated automatically by Gradle as a `compileOnly` dependency; no manual JAR installation is needed for the Phase 0 development build. It remains optional in `mods.toml` and is not loaded by the default development client. The Forge 1.20.1 artifact currently fails during `runClient` with a Mixin target mismatch against official mappings (`Player.tick` / `m_8119_()V`). It will remain a compile-time API dependency only until a compatible runtime build is verified. The mod can launch and be tested without PlayerAnimator.
 
 ## Build
 
